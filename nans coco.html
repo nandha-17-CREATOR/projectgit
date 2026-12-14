@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nans Coco | Pure Coconut Products</title>
+
+    <meta name="description"
+          content="Explore coconut, coconut oil and coconut-based products at Nans Coco.">
+
+    <style>
+        /* ===== GLOBAL ===== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #245c3a;
+            --dark-green: #173f29;
+            --cream: #fff8e8;
+            --brown: #8a5a35;
+            --white: #ffffff;
+            --text: #303b30;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fcfbf7;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ===== ANNOUNCEMENT ===== */
+
+        .announcement {
+            background: var(--dark-green);
+            color: white;
+            text-align: center;
+            padding: 9px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== NAVBAR ===== */
+
+        header {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        nav {
+            min-height: 78px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            color: var(--green);
+            font-size: 29px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--brown);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--brown);
+        }
+
+        .cart-button {
+            border: none;
+            background: var(--green);
+            color: white;
+            border-radius: 30px;
+            padding: 11px 18px;
+            font-size: 14px;
+        }
+
+        /* ===== HERO ===== */
+
+        .hero {
+            min-height: 580px;
+            display: flex;
+            align-items: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(14, 40, 23, 0.88),
+                    rgba(14, 40, 23, 0.2)
+                ),
+                url("https://images.unsplash.com/photo-1551009175-8a68da93d5f5?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            padding: 80px 0;
+        }
+
+        .eyebrow {
+            color: #e9c997;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 6vw, 70px);
+            line-height: 1.12;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 520px;
+            color: #f2f2e9;
+            margin-bottom: 30px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: #e7c38c;
+            color: #203c27;
+            border: none;
+            border-radius: 5px;
+            padding: 14px 27px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .primary-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            display: inline-block;
+            border: 1px solid white;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        /* ===== TRUST SECTION ===== */
+
+        .trust-strip {
+            background: var(--cream);
+            padding: 22px 0;
+        }
+
+        .trust-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 15px;
+        }
+
+        .trust-items div {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        /* ===== GENERAL SECTION ===== */
+
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading .eyebrow {
+            color: var(--brown);
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4vw, 42px);
+            color: var(--green);
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #777;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* ===== CATEGORIES ===== */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            min-height: 300px;
+            background: #e9eadf;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                transparent 30%,
+                rgba(0, 0, 0, 0.8)
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+        }
+
+        .category-overlay h3 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+        }
+
+        .category-overlay p {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* ===== PRODUCT SECTION ===== */
+
+        .products-section {
+            background: #f3f3e9;
+        }
+
+        .product-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .product-toolbar input {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px 16px;
+            border: 1px solid #d5d9d0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 250px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #e5eddc;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 5px 9px;
+            border-radius: 20px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brown);
+            font-weight: bold;
+        }
+
+        .product-info h3 {
+            font-family: Georgia, serif;
+            color: var(--green);
+            font-size: 21px;
+            margin: 6px 0;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .price small {
+            font-size: 11px;
+            color: #777;
+            font-weight: normal;
+        }
+
+        .add-button {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .add-button:hover {
+            background: var(--dark-green);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            grid-column: 1 / -1;
+        }
+
+        /* ===== BRAND STORY ===== */
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .story-image img {
+            width: 100%;
+            min-height: 350px;
+            max-height: 470px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .story-content .eyebrow {
+            color: var(--brown);
+        }
+
+        .story-content h2 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            line-height: 1.2;
+            color: var(--green);
+            margin: 15px 0 20px;
+        }
+
+        .story-content p {
+            color: #6b7169;
+            margin-bottom: 20px;
+        }
+
+        /* ===== CONTACT BANNER ===== */
+
+        .contact-banner {
+            background: var(--green);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .contact-banner h2 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .contact-banner p {
+            color: #e1eadf;
+            margin-bottom: 25px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            background: #142f20;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            color: #e7c38c;
+            margin-bottom: 12px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #d0d8cf;
+            font-size: 14px;
+        }
+
+        .footer-grid h3 {
+            margin-bottom: 15px;
+            color: #e7c38c;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #345340;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #bfc9bf;
+        }
+
+        /* ===== CART DRAWER ===== */
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-drawer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: white;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .cart-header h2 {
+            color: var(--green);
+            font-family: Georgia, serif;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 27px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item h4 {
+            font-size: 14px;
+        }
+
+        .cart-item p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .cart-quantity button {
+            border: 1px solid #ddd;
+            background: #f5f5f5;
+            width: 27px;
+            height: 27px;
+            border-radius: 4px;
+        }
+
+        .remove-button {
+            border: none;
+            background: none;
+            color: #b33;
+            font-size: 12px;
+        }
+
+        .cart-total {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .checkout-button {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .checkout-button:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+
+        @media (max-width: 900px) {
+            .nav-links {
+                gap: 14px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .story-grid {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            nav {
+                min-height: 70px;
+                flex-wrap: wrap;
+                padding: 12px 0;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .cart-button {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 480px;
+                background-position: center;
+            }
+
+            .hero-content {
+                padding: 55px 0;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .secondary-button {
+                margin: 12px 0 0;
+            }
+
+            .trust-items {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .section {
+                padding: 55px 0;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card,
+            .category-card img {
+                height: 250px;
+                min-height: 250px;
+            }
+
+            .product-grid {
+                gap: 12px;
+            }
+
+            .product-image img {
+                height: 165px;
+            }
+
+            .product-info {
+                padding: 12px;
+            }
+
+            .product-info h3 {
+                font-size: 17px;
+            }
+
+            .product-description {
+                font-size: 11px;
+            }
+
+            .price {
+                font-size: 16px;
+            }
+
+            .product-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .add-button {
+                width: 100%;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-content h2 {
+                font-size: 34px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="announcement">
+        Welcome to Nans Coco — Discover the Goodness of Coconut
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav class="container">
+
+            <a href="#home" class="logo">
+                NANS <span>COCO.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Collections</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="cart-button" id="openCart">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        Inspired by Nature
+                    </div>
+
+                    <h1>
+                        Pure by Nature.<br>
+                        Rooted in Tradition.
+                    </h1>
+
+                    <p>
+                        Discover the goodness of coconuts through our
+                        collection of fresh coconuts, coconut oil and
+                        coconut-based everyday essentials.
+                    </p>
+
+                    <a href="#products" class="primary-button">
+                        Shop Coconut Products →
+                    </a>
+
+                    <a href="#story" class="secondary-button">
+                        Our Story
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRUST STRIP -->
+
+        <section class="trust-strip">
+
+            <div class="container trust-items">
+
+                <div>🥥 Coconut-Focused Collection</div>
+
+                <div>🌿 Quality-Focused Products</div>
+
+                <div>🚚 Tamil Nadu Delivery*</div>
+
+            </div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+
+        <section class="section" id="categories">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">Explore Our Collection</div>
+
+                    <h2>The World of Coconut</h2>
+
+                    <p>
+                        Discover coconut products for your kitchen
+                        and everyday needs.
+                    </p>
+
+                </div>
+
+                <div class="category-grid">
+
+                    <a href="#products"
+                       class="category-card"
+                       data-category="Fresh Coconut">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1551009175-8a68da93d5f5?auto=format&fit=crop&w=800&q=85"
+                            alt="Coconuts">
+
+                        <div class="category-overlay">
+                            <h3>Fresh Coconut</h3>
+                            <p>Explore our coconut collection →</p>
+                        </div>
+
+                    </a>
+
+                    <a href="#products"
+                       class="category-card"
+                       data-category="Coconut Oil">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85"
+                            alt="Natural oil products">
+
+                        <div class="category-overlay">
+                            <h3>Coconut Oil</h3>
+                            <p>Discover coconut oil varieties →</p>
+                        </div>
+
+                    </a>
+
+                    <a href="#products"
+                       class="category-card"
+                       data-category="Coconut Products">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85"
+                            alt="Coconut-based products">
+
+                        <div class="category-overlay">
+                            <h3>Coconut Essentials</h3>
+                            <p>Find your everyday favourites →</p>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS -->
+
+        <section class="section products-section" id="products">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">Our Coconut Collection</div>
+
+                    <h2>Discover Our Products</h2>
+
+                    <p>
+                        Explore our coconut collection and add
+                        your favourites to the shopping cart.
+                    </p>
+
+                </div>
+
+                <div class="product-toolbar">
+
+                    <p id="productCount">Our collection</p>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search coconut products..."
+                        aria-label="Search coconut products">
+
+                </div>
+
+                <div class="product-grid" id="productGrid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- OUR STORY -->
+
+        <section class="section" id="story">
+
+            <div class="container story-grid">
+
+                <div class="story-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85"
+                        alt="Green agricultural landscape">
+
+                </div>
+
+                <div class="story-content">
+
+                    <div class="eyebrow">The Nans Coco Story</div>
+
+                    <h2>Rooted in Tradition. Made for Everyday Living.</h2>
+
+                    <p>
+                        Nans Coco brings together a passion for
+                        coconut-based products and a commitment
+                        to quality.
+                    </p>
+
+                    <p>
+                        Our goal is to make discovering and purchasing
+                        coconut products simple, convenient and enjoyable
+                        for families across Tamil Nadu.
+                    </p>
+
+                    <a href="#products" class="primary-button">
+                        Explore Our Collection
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT BANNER -->
+
+        <section class="contact-banner" id="contact">
+
+            <h2>Let's Connect!</h2>
+
+            <p>
+                Have a question about our coconut products?
+                Get in touch with Nans Coco.
+            </p>
+
+            <a href="#" id="whatsappButton" class="primary-button">
+                Chat on WhatsApp
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <div class="footer-brand">NANS COCO.</div>
+
+                    <p>
+                        Pure by Nature. Rooted in Tradition.
+                    </p>
+
+                    <p style="margin-top: 12px;">
+                        Discover coconuts, coconut oil and
+                        coconut-based products.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Quick Links</h3>
+
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#categories">Collections</a>
+                        <a href="#products">Shop Products</a>
+                        <a href="#story">About Us</a>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <h3>Contact</h3>
+
+                    <div class="footer-links">
+                        <a href="#" id="footerWhatsApp">WhatsApp Us</a>
+                        <a href="mailto:hello@nanscoco.example">Email Us</a>
+                        <p>Tamil Nadu, India</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © <span id="year"></span> Nans Coco. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- CART DRAWER -->
+
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-drawer">
+
+            <div class="cart-header">
+
+                <h2>Your Cart</h2>
+
+                <button
+                    class="close-cart"
+                    id="closeCart"
+                    aria-label="Close cart">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+
+            <button
+                class="checkout-button"
+                id="checkoutButton"
+                disabled>
+                Continue to Order
+            </button>
+
+            <p style="font-size: 12px; color: #777; margin-top: 12px;">
+                Demo cart only. Real checkout and online payment
+                will be connected in the next development stage.
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // =====================================
+        // COCONUT PRODUCTS
+        // Demo prices: update before launch
+        // =====================================
+
+        const products = [
+
+            {
+                id: 1,
+                name: "Fresh Coconut",
+                category: "Fresh Coconut",
+                description: "Fresh whole coconut",
+                price: 45,
+                unit: "1 piece",
+                badge: "Fresh",
+                image: "https://images.unsplash.com/photo-1551009175-8a68da93d5f5?auto=format&fit=crop&w=600&q=85"
+            },
+
+            {
+                id: 2,
+                name: "Coconut Oil",
+                category: "Coconut Oil",
+                description: "Coconut oil for everyday use",
+                price: 220,
+                unit: "500 ml",
+                badge: "Popular",
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=85"
+            },
+
+            {
+                id: 3,
+                name: "Cold-Pressed Coconut Oil",
+                category: "Coconut Oil",
+                description: "Cold-pressed coconut oil",
+                price: 280,
+                unit: "500 ml",
+                badge: "Featured",
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=85"
+            },
+
+            {
+                id: 4,
+                name: "Coconut Milk",
+                category: "Coconut Products",
+                description: "Coconut-based kitchen essential",
+                price: 90,
+                unit: "200 ml",
+                badge: "Popular",
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=85"
+            },
+
+            {
+                id: 5,
+                name: "Coconut Flour",
+                category: "Coconut Products",
+                description: "Coconut-based flour",
+                price: 110,
+                unit: "500 g",
+                badge: "Natural",
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=85"
+            },
+
+            {
+                id: 6,
+                name: "Desiccated Coconut",
+                category: "Coconut Products",
+                description: "Dried, grated coconut",
+                price: 130,
+                unit: "250 g",
+                badge: "Popular",
+                image: "https://images.unsplash.com/photo-1551009175-8a68da93d5f5?auto=format&fit=crop&w=600&q=85"
+            }
+
+        ];
+
+        // =====================================
+        // CART STATE
+        // =====================================
+
+        let cart = [];
+
+        const productGrid = document.getElementById("productGrid");
+        const cartOverlay = document.getElementById("cartOverlay");
+        const cartItems = document.getElementById("cartItems");
+        const cartCount = document.getElementById("cartCount");
+        const cartTotal = document.getElementById("cartTotal");
+        const checkoutButton = document.getElementById("checkoutButton");
+        const searchInput = document.getElementById("searchInput");
+
+        // =====================================
+        // DISPLAY PRODUCTS
+        // =====================================
+
+        function renderProducts(productList = products) {
+
+            document.getElementById("productCount").textContent =
+                `${productList.length} coconut products`;
+
+            if (productList.length === 0) {
+
+                productGrid.innerHTML =
+                    '<p class="no-results">No coconut products found.</p>';
+
+                return;
+            }
+
+            productGrid.innerHTML = productList.map(product => `
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            loading="lazy">
+
+                        <span class="product-badge">
+                            ${product.badge}
+                        </span>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <div class="product-category">
+                            ${product.category}
+                        </div>
+
+                        <h3>${product.name}</h3>
+
+                        <p class="product-description">
+                            ${product.description}
+                        </p>
+
+                        <div class="product-bottom">
+
+                            <div class="price">
+                                ₹${product.price}
+                                <small>/ ${product.unit}</small>
+                            </div>
+
+                            <button
+                                class="add-button"
+                                data-add="${product.id}">
+                                + Add to Cart
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `).join("");
+
+        }
+
+        // =====================================
+        // PRODUCT SEARCH
+        // =====================================
+
+        searchInput.addEventListener("input", function () {
+
+            const query = this.value.trim().toLowerCase();
+
+            const filteredProducts = products.filter(product => {
+
+                return (
+                    product.name.toLowerCase().includes(query) ||
+                    product.category.toLowerCase().includes(query) ||
+                    product.description.toLowerCase().includes(query)
+                );
+
+            });
+
+            renderProducts(filteredProducts);
+
+        });
+
+        // =====================================
+        // CATEGORY FILTER
+        // =====================================
+
+        document.querySelectorAll("[data-category]").forEach(card => {
+
+            card.addEventListener("click", function () {
+
+                const category = this.dataset.category;
+
+                searchInput.value = "";
+
+                const filteredProducts = products.filter(product => {
+
+                    if (category === "Fresh Coconut") {
+                        return product.category === "Fresh Coconut";
+                    }
+
+                    if (category === "Coconut Oil") {
+                        return product.category === "Coconut Oil";
+                    }
+
+                    return product.category === "Coconut Products";
+
+                });
+
+                renderProducts(filteredProducts);
+
+            });
+
+        });
+
+        // =====================================
+        // ADD TO CART
+        // =====================================
+
+        productGrid.addEventListener("click", function (event) {
+
+            const button = event.target.closest("[data-add]");
+
+            if (!button) return;
+
+            const productId = Number(button.dataset.add);
+
+            const product = products.find(item => item.id === productId);
+
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+
+                existingItem.quantity++;
+
+            } else {
+
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+
+            }
+
+            renderCart();
+
+            button.textContent = "Added ✓";
+
+            setTimeout(() => {
+                button.textContent = "+ Add to Cart";
+            }, 800);
+
+        });
+
+        // =====================================
+        // RENDER CART
+        // =====================================
+
+        function renderCart() {
+
+            const totalItems = cart.reduce(
+                (sum, item) => sum + item.quantity,
+                0
+            );
+
+            const totalPrice = cart.reduce(
+                (sum, item) => sum + item.price * item.quantity,
+                0
+            );
+
+            cartCount.textContent = totalItems;
+
+            cartTotal.textContent =
+                "₹" + totalPrice.toLocaleString("en-IN");
+
+            checkoutButton.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+
+                cartItems.innerHTML =
+                    "<p>Your cart is empty. Explore our coconut products!</p>";
+
+                return;
+
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+
+                <div class="cart-item">
+
+                    <div>
+
+                        <h4>${item.name}</h4>
+
+                        <p>
+                            ₹${item.price} × ${item.quantity}
+                        </p>
+
+                        <div class="cart-quantity">
+
+                            <button data-decrease="${item.id}"
+                                    aria-label="Decrease quantity">−</button>
+
+                            <span>${item.quantity}</span>
+
+                            <button data-increase="${item.id}"
+                                    aria-label="Increase quantity">+</button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="remove-button"
+                        data-remove="${item.id}">
+                        Remove
+                    </button>
+
+                </div>
+
+            `).join("");
+
+        }
+
+        // =====================================
+        // CHANGE QUANTITY / REMOVE
+        // =====================================
+
+        cartItems.addEventListener("click", function (event) {
+
+            const increase = event.target.closest("[data-increase]");
+            const decrease = event.target.closest("[data-decrease]");
+            const remove = event.target.closest("[data-remove]");
+
+            if (increase) {
+
+                const item = cart.find(
+                    product => product.id === Number(increase.dataset.increase)
+                );
+
+                if (item) {
+                    item.quantity++;
+                }
+
+            } else if (decrease) {
+
+                const item = cart.find(
+                    product => product.id === Number(decrease.dataset.decrease)
+                );
+
+                if (item) {
+
+                    item.quantity--;
+
+                    if (item.quantity <= 0) {
+
+                        cart = cart.filter(
+                            product => product.id !== item.id
+                        );
+
+                    }
+
+                }
+
+            } else if (remove) {
+
+                const id = Number(remove.dataset.remove);
+
+                cart = cart.filter(product => product.id !== id);
+
+            } else {
+
+                return;
+
+            }
+
+            renderCart();
+
+        });
+
+        // =====================================
+        // OPEN / CLOSE CART
+        // =====================================
+
+        document.getElementById("openCart").addEventListener(
+            "click",
+            () => cartOverlay.classList.add("open")
+        );
+
+        document.getElementById("closeCart").addEventListener(
+            "click",
+            () => cartOverlay.classList.remove("open")
+        );
+
+        cartOverlay.addEventListener("click", function (event) {
+
+            if (event.target === cartOverlay) {
+                cartOverlay.classList.remove("open");
+            }
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                cartOverlay.classList.remove("open");
+            }
+
+        });
+
+        // =====================================
+        // DEMO CHECKOUT
+        // =====================================
+
+        checkoutButton.addEventListener("click", function () {
+
+            alert(
+                "Welcome to Nans Coco! " +
+                "The shopping cart is working, but online checkout " +
+                "and payment have not been connected yet."
+            );
+
+        });
+
+        // =====================================
+        // WHATSAPP
+        // =====================================
+
+        // Replace this demo number with your business WhatsApp number.
+        const whatsappNumber = "919876543210";
+
+        const whatsappURL = `https://wa.me/${whatsappNumber}`;
+
+        document.getElementById("whatsappButton").href = whatsappURL;
+
+        document.getElementById("footerWhatsApp").href = whatsappURL;
+
+        // =====================================
+        // FOOTER YEAR
+        // =====================================
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // =====================================
+        // INITIALIZE
+        // =====================================
+
+        renderProducts();
+        renderCart();
+
+    </script>
+
+</body>
+
+</html>
+```
